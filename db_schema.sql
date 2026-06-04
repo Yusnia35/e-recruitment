@@ -42,7 +42,7 @@ INSERT INTO `profiles` (`id`, `user_id`, `full_name`, `email`) VALUES (1, 1, 'Ad
 -- -------------------------------------------------------------------------
 -- Profil Perusahaan (singleton, id = 1)
 -- -------------------------------------------------------------------------
-CREATE TABLE `company_profile` (
+CREATE TABLE IF NOT EXISTS `company_profile` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `company_name` varchar(200) NOT NULL,
   `tagline` varchar(255) DEFAULT NULL,
@@ -56,8 +56,10 @@ CREATE TABLE `company_profile` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `company_profile` (`id`, `company_name`, `tagline`, `description`, `email`, `phone`, `address`, `website`) VALUES
-(1, 'Perusahaan Anda', 'Sistem Rekrutmen Online', 'Selamat datang di portal rekrutmen kami. Kami membuka kesempatan karier bagi talenta terbaik.', 'hr@perusahaan.com', '', '', '');
+INSERT INTO `company_profile` (`id`, `company_name`, `tagline`, `description`, `email`, `phone`, `address`, `website`)
+SELECT 1, 'Perusahaan Anda', 'Sistem Rekrutmen Online', 'Selamat datang di portal rekrutmen kami. Kami membuka kesempatan karier bagi talenta terbaik.', 'hr@perusahaan.com', '', '', ''
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `company_profile` WHERE `id` = 1);
 
 CREATE TABLE `jobs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
