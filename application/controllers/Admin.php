@@ -18,8 +18,8 @@ class Admin extends CI_Controller {
     }
 
     public function dashboard() {
-        $data['jobs_count'] = $this->db->count_all('jobs');
-        $data['applications_count'] = $this->db->count_all('applications');
+        $data['jobs_count'] = $this->Job_model->get_total_jobs();
+        $data['applications_count'] = $this->Application_model->get_total_applications();
         
         $this->load->view('templates/header');
         $this->load->view('templates/sidebar');

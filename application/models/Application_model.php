@@ -52,4 +52,8 @@ class Application_model extends CI_Model {
         $this->db->where('applications.id', $id);
         return $this->db->get()->row_array();
     }
+
+    public function get_total_applications() {
+        return $this->db->count_all('applications');
+    }
 }

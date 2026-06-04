@@ -44,4 +44,8 @@ class Job_model extends CI_Model {
         $this->db->where('id', $id);
         return $this->db->delete('jobs');
     }
+
+    public function get_total_jobs() {
+        return $this->db->count_all('jobs');
+    }
 }
