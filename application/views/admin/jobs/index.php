@@ -21,7 +21,7 @@
                     <td><?= $no++ ?></td>
                     <td><?= $job['title'] ?></td>
                     <td><?= $job['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-danger">Inactive</span>' ?></td>
-                    <td><?= $job['created_at'] ?></td>
+                    <td><?= date('d-m-Y H:i:s', strtotime($job['created_at'])) ?></td>
                     <td>
                         <a href="<?= base_url('admin/edit_job/' . (int) $job['id']) ?>" class="btn btn-sm btn-info">Edit</a>
                         <?= form_open('admin/delete_job/' . (int) $job['id'], ['class' => 'd-inline', 'onsubmit' => "return confirm('Delete this job? Related applications will also be removed.');"]) ?>

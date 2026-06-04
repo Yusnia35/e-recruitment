@@ -227,7 +227,7 @@ class Admin extends CI_Controller {
             $sheet->setCellValue('D'.$row, $app['email']);
             $sheet->setCellValue('E'.$row, $app['phone']);
             $sheet->setCellValue('F'.$row, $app['status']);
-            $sheet->setCellValue('G'.$row, $app['applied_at']);
+            $sheet->setCellValue('G'.$row, date('d-m-Y H:i:s', strtotime($app['applied_at'])));
             $row++;
         }
         

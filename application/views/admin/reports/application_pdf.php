@@ -44,7 +44,7 @@
         </tr>
         <tr>
             <th>Applied At</th>
-            <td><?= $application['applied_at'] ?></td>
+            <td><?= date('d-m-Y H:i:s', strtotime($application['applied_at'])) ?></td>
         </tr>
     </table>
 </body>

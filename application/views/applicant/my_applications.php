@@ -23,7 +23,7 @@
                         <tr>
                             <td><?= $no++ ?></td>
                             <td><?= $app['job_title'] ?></td>
-                            <td><?= $app['applied_at'] ?></td>
+                            <td><?= date('d-m-Y H:i:s', strtotime($app['applied_at'])) ?></td>
                             <td>
                                 <?php 
                                     $badge = 'bg-secondary';
