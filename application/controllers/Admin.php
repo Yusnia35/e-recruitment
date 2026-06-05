@@ -94,12 +94,6 @@ class Admin extends CI_Controller {
     }
 
     public function delete_job($id = null) {
-        if (strtoupper($this->input->server('REQUEST_METHOD')) !== 'POST') {
-            $this->session->set_flashdata('error', 'Invalid request.');
-            redirect('admin/jobs');
-            return;
-        }
-
         $id = (int) $id;
         $job = $id ? $this->Job_model->get_job($id) : null;
         if (!$job) {

@@ -18,7 +18,7 @@
                         </li>
                     <?php else: ?>
                         <li class="nav-item mb-2">
-                            <a class="nav-link text-white" href="<?= base_url('applicant') ?>"><i class="bi bi-house me-2"></i> Home / Jobs</a>
+                            <a class="nav-link text-white" href="<?= base_url('applicant') ?>"><i class="bi bi-house me-2"></i> Home</a>
                         </li>
                         <li class="nav-item mb-2">
                             <a class="nav-link text-white" href="<?= base_url('applicant/company') ?>"><i class="bi bi-building me-2"></i> Profil Perusahaan</a>
@@ -49,10 +49,12 @@
             <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm rounded">
                 <div class="container-fluid">
                     <span class="navbar-brand">
-                        <?php if($this->session->userdata('username')): ?>
-                            Welcome, <?= $this->session->userdata('username') ?>
-                        <?php else: ?>
-                            Welcome to E-Recruitment
+                        <?php if ($this->router->fetch_class() == 'admin' && $this->router->fetch_method() == 'dashboard'): ?>
+                            <?php if($this->session->userdata('username')): ?>
+                                Welcome, <?= $this->session->userdata('username') ?>
+                            <?php else: ?>
+                                Welcome to E-Recruitment
+                            <?php endif; ?>
                         <?php endif; ?>
                     </span>
                 </div>

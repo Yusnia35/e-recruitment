@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `company_profile` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `company_profile` (`id`, `company_name`, `tagline`, `description`, `email`, `phone`, `address`, `website`)
-SELECT 1, 'Perusahaan Anda', 'Sistem Rekrutmen Online', 'Selamat datang di portal rekrutmen kami. Kami membuka kesempatan karier bagi talenta terbaik.', 'hr@perusahaan.com', '', '', ''
+SELECT 1, 'Perusahaan Anda', '', 'Selamat datang di portal rekrutmen kami. Kami membuka kesempatan karier bagi talenta terbaik.', 'hr@perusahaan.com', '', '', ''
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `company_profile` WHERE `id` = 1);
 

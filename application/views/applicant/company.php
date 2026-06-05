@@ -1,3 +1,9 @@
+<div class="d-flex justify-content-end mb-3">
+    <a href="<?= base_url('applicant') ?>" class="btn btn-outline-primary">
+         Kembali
+    </a>
+</div>
+
 <div class="card shadow mb-4">
     <div class="card-body">
         <div class="row align-items-center">
@@ -48,7 +54,3 @@
         </div>
     </div>
 </div>
-
-<a href="<?= base_url('applicant') ?>" class="btn btn-outline-primary">
-    <i class="bi bi-arrow-left me-1"></i> Kembali ke Lowongan
-</a>

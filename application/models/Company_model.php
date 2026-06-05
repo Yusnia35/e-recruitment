@@ -26,7 +26,7 @@ class Company_model extends CI_Model {
     private function _create_default() {
         $this->db->insert('company_profile', [
             'company_name' => 'Perusahaan Anda',
-            'tagline' => 'Sistem Rekrutmen Online',
+            'tagline' => '',
             'description' => 'Lengkapi profil perusahaan melalui menu admin.',
             'email' => 'hr@perusahaan.com',
             'phone' => '',
